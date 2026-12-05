@@ -1,0 +1,29 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Original competition files
+data/
+docs/
+CHALLENGE_BRIEF.md
+*.zip
+
+# Development
+.vscode/
+.idea/
+node_modules/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
