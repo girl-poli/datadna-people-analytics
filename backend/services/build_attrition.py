@@ -1,0 +1,22 @@
+"""Build attrition workspace from official monthly snapshots; no employee identifiers exported."""
+from pathlib import Path
+import json
+import pandas as pd
+import numpy as np
+ROOT=Path(__file__).resolve().parents[2]
+def read(n): return pd.read_csv(ROOT/'data/raw'/f'{n}.csv')
+e=read('dim_employee'); h=read('fact_headcount_monthly'); j=read('dim_job'); g=read('dim_grade'); l=read('dim_location')
+h=h.merge(e[['employee_id','hire_date','termination_date','leaver_type','leaver_reason','recruitment_source']],on='employee_id',validate='many_to_one').merge(j,on='job_id',validate='many_to_one').merge(g[['grade_id','grade_code']],on='grade_id',validate='many_to_one').merge(l[['location_id','site_name','site_type','region']],on='location_id',validate='many_to_one')
+h['active']=h.headcount_flag.astype(str).str.upper().eq('TRUE'); h['event']=pd.to_datetime(h.termination_date).dt.to_period('M').eq(pd.to_datetime(h.month_end_date).dt.to_period('M')); h['vol']=h.event & h.leaver_type.eq('Voluntary'); h['period']=np.select([h.month_end_date<'2025-04-01',h.month_end_date<'2025-07-01'],['Pre-Reset','Transition'],default='Post-Reset'); h['manager']=h.manager_employee_id.fillna(-1).astype(int).astype(str); h['level']=np.select([h.grade_id.ge(7),h.is_manager.astype(str).str.upper().eq('TRUE')&h.grade_id.ge(4),h.is_manager.astype(str).str.upper().eq('TRUE')&h.grade_id.eq(3),h.grade_id.ge(3)],['Strategic','Management','Supervision','Specialists'],default='Operational')
+dims=['month_end_date','location_id','site_type','region','job_family','job_title','level','age_band','recruitment_source','manager','period']
+monthly=h.groupby(dims,dropna=False).agg(hc=('active','sum'),vol=('vol','sum'),exits=('event','sum')).reset_index()
+leavers=h[h.event].copy(); leavers['service_days']=(pd.to_datetime(leavers.termination_date)-pd.to_datetime(leavers.hire_date)).dt.days; leavers['high']=leavers.performance_rating.isin(['Outstanding','Strong']); leavers['rated']=leavers.performance_rating.isin(['Outstanding','Strong','Good','Developing'])
+# Use only information at or before the leaving snapshot. Salary comparison requires exact month 12 months earlier.
+hist=h.sort_values('month_end_date').groupby('employee_id'); summary=hist.agg(roles=('job_id','nunique'),managers=('manager','nunique')).reset_index(); leavers=leavers.merge(summary,on='employee_id',validate='one_to_one'); leavers['prior_month']=(pd.to_datetime(leavers.month_end_date)-pd.offsets.MonthEnd(12)).dt.strftime('%Y-%m-%d'); prior=h[['employee_id','month_end_date','job_id','base_salary_fte']].rename(columns={'month_end_date':'prior_month','job_id':'prior_job','base_salary_fte':'prior_salary'}); leavers=leavers.merge(prior,on=['employee_id','prior_month'],how='left',validate='one_to_one'); leavers['growth']=np.where(leavers.job_id.eq(leavers.prior_job)&leavers.prior_salary.gt(0),leavers.base_salary_fte/leavers.prior_salary-1,np.nan)
+# Eligible external hire cohort; use first observed monthly dimensions for comparable filters.
+coh=h.sort_values('month_end_date').drop_duplicates('employee_id').copy(); coh=coh[coh.hire_date.between('2024-01-01','2025-09-30')&coh.recruitment_source.ne('Internal')].copy(); coh['early_vol']=coh.leaver_type.eq('Voluntary') & (pd.to_datetime(coh.termination_date)-pd.to_datetime(coh.hire_date)).dt.days.lt(365); coh['period']=np.select([coh.hire_date<'2025-04-01',coh.hire_date<'2025-07-01'],['Pre-Reset','Transition'],default='Post-Reset'); coh['month_end_date']=coh.hire_date
+# Compact arrays with documented column order; no employee ID or individual survey responses.
+cols=dims+['hc','vol','exits']; lc=dims+['leaver_type','leaver_reason','service_days','performance_rating','high','rated','roles','managers','growth']; cc=dims+['early_vol'];
+def rows(df,cols): return json.loads(df[cols].to_json(orient='values'))
+data={'monthly_cols':cols,'leaver_cols':lc,'cohort_cols':cc,'monthly':rows(monthly,cols),'leavers':rows(leavers,lc),'cohort':rows(coh,cc),'sites':json.loads(l[['location_id','site_name']].to_json(orient='records'))}
+payload=json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False);(ROOT/'data/processed/attrition.json').write_text(payload,encoding='utf8');(ROOT/'frontend/assets/js/attrition-data.js').write_text('window.ATTRITION_DATA='+payload+';\n',encoding='utf8'); print('leavers',len(leavers),'voluntary',leavers.vol.sum(),'high last year',len(leavers[leavers.vol&leavers.high&leavers.month_end_date.ge('2025-10-01')]),'cohort',len(coh))

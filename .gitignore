@@ -1,29 +1,13 @@
-# Python
 .venv/
-venv/
 __pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# Credentials
+*.py[cod]
 .env
 .env.*
 !.env.example
+data/raw/*.csv
+data/processed/*.json
+frontend/assets/js/recruitment-data.js
+delivery/index.html
+.ipynb_checkpoints/
 
-# Original competition files
-data/
-docs/
-CHALLENGE_BRIEF.md
-*.zip
-
-# Development
-.vscode/
-.idea/
-node_modules/
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
+frontend/assets/js/experience-data.js

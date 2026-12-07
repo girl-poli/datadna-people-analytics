@@ -1,0 +1,58 @@
+{
+  ".gitignore": {
+    "old": "8dadb9b01e4702b190d13effe004a9a0e583b31b0273efd08e46eb856b93fac4",
+    "new": "a666d17c4a9f665104330b3894124c846d2c709f68c1054bf58abdfd5cf9a411"
+  },
+  "README.md": {
+    "old": "b3379f2c1c14ae613f56b7339c31de337ade7463abd26d9a5ebac8bbd65c6d0c",
+    "new": "83575988bc693ef909d6f82a2c67dcf9b6438afa16d516390bdacb24c1affc70"
+  },
+  "backend/api/server.py": {
+    "old": "6e133ea6405622fdec1b2cda83cad351ade3ec94d07f0fd31c83f4ac306be48d",
+    "new": "0572452e8eb2afd33f5d41389ca82a77f71cb9f0f89b478e16091df60394dd51"
+  },
+  "backend/services/build_experience.py": {
+    "old": null,
+    "new": "353ccc3b78a0e534a26b94e31e2e93e50350ea516fbb4f8146c362d8485c8f89"
+  },
+  "data/processed/experience.json": {
+    "old": null,
+    "new": "bd5d128639c8e0cc065090873ae5011544e3657dd7af29cf762eb380d84c8cbf"
+  },
+  "delivery/index.html": {
+    "old": "9527dab32d784dfd2f7037bca048b581e49d69dd35f8f31948aaab1e01d521a6",
+    "new": "cf85e1d14020494b404b483e1cc688e6985609ad7f494f5e9bf463164bc63764"
+  },
+  "frontend/assets/css/styles.css": {
+    "old": "4a1e3571b0e8142424324599a1b92e8950f1b4945f286c6e083f4e2a3fc9e27f",
+    "new": "9de6726ea52a09b2daa42fb6bb321a80eb6caa42dcd09c0fcf87d11ad1e999aa"
+  },
+  "frontend/assets/js/app.js": {
+    "old": "5ab33a865d6d659c612aebb01e0c04143533cb64d4b2f68b97b6d5e29e247736",
+    "new": "4f05a333bd45f7b2d586cfe0d6286c2649500aaf936a190ab0ff6b48049e2053"
+  },
+  "frontend/assets/js/experience-data.js": {
+    "old": null,
+    "new": "36b519fe3bc4a558e0b690ab606f61c58c71646be52565d50bd5979716167ea0"
+  },
+  "frontend/assets/js/experience.js": {
+    "old": null,
+    "new": "02a01ef018e357a42fc3fae1e3fea5862e410ad628985251ff4164b190d1856a"
+  },
+  "frontend/index.html": {
+    "old": "1c21f4de520b63e9e026aee0b0dd807818a575027c24852b2b320d8836ae6b1f",
+    "new": "c824e7d83aa295012126817bcb269d4ec6ee5bf1264d6534b506e1a1f97f50d2"
+  },
+  "requirements.txt": {
+    "old": "54c84bd13655fbc9ed2c3d78c5fad171862608ffae6be37491e8db47298f8a12",
+    "new": "f748e44770da6d14e8c8d9c214fd92cd66d8c9dd3dc3548036932b7a85093600"
+  },
+  "scripts/build_data.bat": {
+    "old": "2ad2d712cb51f9a7b31f8e67ac941e1557a21161d82dd2584256e0326caec872",
+    "new": "4809bf3168f0cb1e4d50f5ec38e6654123cf8ca03e3d71cf6a9333e7726aea7e"
+  },
+  "tests/test_experience.py": {
+    "old": null,
+    "new": "01f1214abef1fe78a9e25dc5cae2888d457eb6e1888c9faec4b45de8ebe87cbc"
+  }
+}

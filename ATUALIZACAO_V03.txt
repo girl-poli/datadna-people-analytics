@@ -1,0 +1,15 @@
+V0.2 -> V0.3
+Pare o servidor. Salve alterações locais. Extraia na raiz do projeto.
+Arquivos:
+ALTERADO: README.md
+ALTERADO: backend/api/server.py
+NOVO: backend/services/build_attrition.py
+NOVO: data/processed/attrition.json
+ALTERADO: delivery/index.html
+ALTERADO: frontend/assets/js/app.js
+NOVO: frontend/assets/js/attrition-data.js
+NOVO: frontend/assets/js/attrition.js
+ALTERADO: frontend/index.html
+ALTERADO: scripts/build_data.bat
+NOVO: tests/test_attrition.py
+Reinicie: python -m backend.api.server

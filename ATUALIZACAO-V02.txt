@@ -1,0 +1,33 @@
+ATUALIZAÇÃO V0.1 → V0.2 — Employee Experience
+
+Este ZIP contém apenas arquivos novos ou modificados entre os dois ZIPs entregues.
+Não contém os CSVs originais nem os arquivos de recrutamento inalterados.
+Não apague nenhuma pasta nem substitua .git, .venv ou .env.
+
+Antes de copiar: pare o servidor (Ctrl+C), confira git status e salve suas alterações locais em commit ou backup.
+Se não tiver alterado nenhum arquivo compartilhado desde a V0.1, extraia na raiz do projeto e aceite a substituição dos arquivos listados.
+Se tiver alterado arquivos compartilhados, compare e mescle as alterações em vez de sobrescrever. O manifesto SHA256 permite conferir as versões.
+
+Depois, na raiz, com o ambiente virtual ativado:
+  python -m pip install -r requirements.txt
+  python -m unittest discover -s tests
+  python -m backend.api.server
+Abra http://localhost:8000
+
+Arquivos novos:
+backend/services/build_experience.py
+data/processed/experience.json
+frontend/assets/js/experience-data.js
+frontend/assets/js/experience.js
+tests/test_experience.py
+
+Arquivos modificados:
+.gitignore
+README.md
+backend/api/server.py
+delivery/index.html
+frontend/assets/css/styles.css
+frontend/assets/js/app.js
+frontend/index.html
+requirements.txt
+scripts/build_data.bat
